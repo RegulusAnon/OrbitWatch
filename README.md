@@ -133,21 +133,6 @@ Por padrão, a aplicação vincula-se apenas a `127.0.0.1`; para publicar na int
 
 Contribuições, issues e pull requests são bem-vindos: leia [CONTRIBUTING.md](CONTRIBUTING.md), acrescente testes, evite commits de credenciais/TLEs pessoais e siga as convenções existentes. A licença do **código** está em [LICENSE](LICENSE) (MIT); créditos de imagens, bibliotecas e dados constam de [ATTRIBUTION.md](ATTRIBUTION.md).
 
-### Publicar no GitHub
-
-Crie um repositório público vazio chamado `orbitwatch` e execute na pasta extraída:
-
-```bash
-git init
-git add .
-git commit -m "Initial open-source OrbitWatch release"
-git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/orbitwatch.git
-git push -u origin main
-```
-
-Não use GitHub Pages para o backend (Pages hospeda apenas arquivos estáticos); utilize Docker em uma máquina/servidor e, opcionalmente, publique somente o frontend separadamente após configurar uma API alcançável.
-
 ---
 
 **Powered by Pantheon Team © 2026** · OrbitWatch 1.0.0 · MIT
