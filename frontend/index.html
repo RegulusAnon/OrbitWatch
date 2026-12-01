@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080f1e" />
+  <meta name="description" content="OrbitWatch — open-source satellite orbit tracker and pass predictions." />
+  <title>OrbitWatch · Satellite Mission Control</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="logo"><div class="logomark">◎</div><div><strong>ORBIT<span>WATCH</span></strong><small>SPACE OBJECT TRACKING SYSTEM</small></div></div>
+      <div class="header-right"><span class="live-pill"><span class="signal-dot"></span><span id="stream-status">Inicializando</span></span><div class="time-display"><b id="utc-clock">--:--:-- UTC</b><small>REFERÊNCIA TEMPORAL</small></div><button id="theme-toggle" class="icon-button" title="Alternar tema" aria-label="Alternar tema">◐</button></div>
+    </header>
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-title"><div><p class="eyebrow">MISSION DATABASE</p><h2>Catálogo orbital</h2></div><span id="catalog-count" class="counter">0</span></div>
+        <label class="field-label" for="search">PESQUISAR SATÉLITES</label>
+        <div class="search-wrap"><span>⌕</span><input id="search" placeholder="Nome ou NORAD ID" autocomplete="off" /></div>
+        <div class="filter-row"><div><label class="field-label" for="group-filter">CONSTELAÇÃO / GRUPO</label><select id="group-filter"><option value="">Todos os grupos</option></select></div><div><label class="field-label" for="operator-filter">OPERADOR INFERIDO</label><select id="operator-filter"><option value="">Todos</option></select></div></div>
+        <div class="list-meta"><span id="list-count">0 objetos</span><span class="cyan">● DADOS ORBITAIS</span></div>
+        <div id="sat-list" class="sat-list" role="listbox" aria-label="Satélites encontrados"><p class="empty-note">Aguardando dados orbitais…</p></div>
+        <div class="sidebar-bottom"><label class="field-label" for="demo-target">ALVOS DE DEMONSTRAÇÃO</label><select id="demo-target"><option value="">Selecione um satélite…</option><option value="25544">ISS · 25544</option><option value="20580">Hubble · 20580</option><option value="33591">NOAA-19 · 33591</option><option value="48274">Estação chinesa · 48274</option></select><div style="height:15px"></div><label class="field-label" for="group-load">IMPORTAR GRUPO DO CELESTRAK</label><div class="inline-row"><select id="group-load"></select><button id="load-group" class="small-action" title="Importar grupo">Carregar</button></div><button id="open-import" class="secondary full">＋ Importar TLE manual</button><div class="source-meta">FONTE <strong>CelesTrak / SGP4</strong><span id="cache-status">Cache aguardando</span></div></div>
+      </aside>
+      <section class="viewer-column">
+        <div class="viewer-head"><div><p class="eyebrow">LIVE ORBITAL VISUALIZATION</p><h1>Terra <span>/</span> Visão orbital</h1></div><div class="viewer-tags"><span>3D INTERACTIVE</span><span>SGP4 / SDP4</span></div></div>
+        <div id="globe-view" class="globe-view"><div class="view-overlay upper-left"><span>EARTH REFERENCE FRAME</span><b>WGS84 · ECEF</b></div><div class="view-overlay upper-right"><span>OBJETOS VISÍVEIS</span><b id="render-count">0</b></div><div class="view-overlay bottom-left"><div class="legend"><span><i class="legend-dot satellite-color"></i> Satélites</span><span><i class="legend-dot orbit-color"></i> Órbita</span><span><i class="legend-dot track-color"></i> Ground track</span></div><p>Altitude comprimida para visualização · arraste para girar · role para zoom</p></div><div class="view-overlay bottom-right">◉ 3D · GLOBE</div></div>
+        <section class="time-panel"><div class="time-panel-heading"><div><span class="section-icon">◷</span><div><strong>Controle temporal</strong><small id="time-mode-label">Modo tempo real</small></div></div><div class="time-actions"><button id="minus-hour" class="icon-button" title="Retroceder 1 hora">−1h</button><button id="realtime" class="primary small-action">● Agora</button><button id="plus-hour" class="icon-button" title="Avançar 1 hora">+1h</button></div></div><div class="range-row"><span>−24h</span><input type="range" id="time-range" min="-24" max="24" step="0.5" value="0" /><span>+24h</span></div><div class="range-footer"><span id="time-offset">AGORA</span><span id="sim-time">--</span></div></section>
+        <footer class="viewer-footer"><span>◈ ORBITWATCH OPEN-SOURCE</span><span>Powered by Pantheon Team · MIT License · Dados não são telemetria ao vivo</span></footer>
+      </section>
+      <aside class="details-panel"><div class="details-heading"><p class="eyebrow">OBJECT TELEMETRY</p><h2>Inspeção orbital</h2></div>
+        <div id="object-placeholder" class="object-placeholder"><div class="placeholder-symbol">⌾</div><strong>Selecione um satélite</strong><p>Clique em um objeto no globo ou no catálogo para visualizar seus dados orbitais.</p></div>
+        <div id="object-detail" hidden><div class="object-id"><span id="selected-name">—</span><small id="selected-id">—</small></div><div class="status-ribbon"><span class="signal-dot"></span> POSIÇÃO PREDITIVA SGP4 <span id="element-warning"></span></div><div class="metrics-grid"><div class="metric"><small>ALTITUDE</small><b id="metric-alt">—</b><span>km · WGS84</span></div><div class="metric"><small>VELOCIDADE</small><b id="metric-speed">—</b><span>km/s · inercial</span></div><div class="metric"><small>INCLINAÇÃO</small><b id="metric-inc">—</b><span>graus</span></div><div class="metric"><small>PERÍODO</small><b id="metric-period">—</b><span>minutos</span></div></div><div class="data-section"><span class="field-label">POSIÇÃO GEOGRÁFICA</span><div class="kv"><span>Latitude</span><b id="metric-lat">—</b></div><div class="kv"><span>Longitude</span><b id="metric-lon">—</b></div><div class="kv"><span>Operador (inferido)</span><b id="metric-operator">—</b></div><div class="kv"><span>Época dos elementos</span><b id="metric-epoch">—</b></div></div></div>
+        <div class="observer-card"><div class="observer-head"><span>◎</span><div><strong>Estação de observação</strong><small>Local usado para passes e elevação</small></div></div><div class="coords"><label>Latitude <input id="observer-lat" type="number" min="-90" max="90" step="any" placeholder="-22.9068" /></label><label>Longitude <input id="observer-lon" type="number" min="-180" max="180" step="any" placeholder="-43.1729" /></label></div><div class="inline-row"><button id="locate" class="secondary" title="Requer permissão do navegador">⌖ Minha localização</button><button id="apply-location" class="small-action">Aplicar</button></div><p id="observer-status" class="tiny-note">Defina coordenadas para calcular passes.</p></div>
+        <div id="pass-section" class="pass-section" hidden><div class="pass-title"><strong>Próximas passagens</strong><span>48h · elevação ≥10°</span></div><div id="passes" class="passes"><p class="tiny-note">Selecione um local.</p></div><div id="observer-live" class="tiny-note"></div></div>
+        <div class="details-footer"><div class="field-label">ACESSO ADMINISTRATIVO</div><input id="admin-token" type="password" placeholder="Token (opcional no localhost)" autocomplete="off" /><small>Para instalações públicas, configure ADMIN_TOKEN no servidor.</small><button id="refresh-data" class="secondary full">↻ Atualizar grupos carregados</button></div>
+      </aside>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <dialog id="import-dialog"><div class="modal-head"><div><p class="eyebrow">CUSTOM ELEMENT SETS</p><h2>Importar TLE</h2></div><button id="close-import" class="icon-button" title="Fechar">✕</button></div><p>Cole um ou vários TLEs 2LE/3LE (com nomes opcionais) ou selecione um arquivo .tle/.txt. Importações ficam salvas no volume local.</p><textarea id="tle-input" rows="10" placeholder="ISS (ZARYA)&#10;1 25544U ...&#10;2 25544 ..."></textarea><div class="dialog-actions"><label class="file-picker">Escolher arquivo<input id="tle-file" type="file" accept=".tle,.txt,text/plain" hidden /></label><button id="import-submit" class="primary">Importar elementos</button></div></dialog>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "description": "Suggested satellite NORAD IDs for the live CelesTrak groups. Identifiers only, not orbital elements. Availability may change.",
+  "satellites": [
+    {"id": 25544, "name": "International Space Station", "group": "stations"},
+    {"id": 20580, "name": "Hubble Space Telescope", "group": "visual"},
+    {"id": 33591, "name": "NOAA 19", "group": "weather"},
+    {"id": 25994, "name": "Terra", "group": "resource"},
+    {"id": 27424, "name": "Aqua", "group": "weather"},
+    {"id": 40697, "name": "Sentinel-2A", "group": "resource"},
+    {"id": 48274, "name": "Chinese Space Station module Tianhe", "group": "stations"},
+    {"id": 44713, "name": "Starlink-1007 (historical identifier)", "group": "starlink"}
+  ]
+}
